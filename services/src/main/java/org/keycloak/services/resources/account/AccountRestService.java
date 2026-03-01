@@ -494,7 +494,17 @@ public class AccountRestService {
             return client.getName().toLowerCase().contains(name.toLowerCase());
     }
 
-    // TODO Logs
+    /**
+     * Get user event log.
+     *
+     * @return
+     */
+    @Path("/events")
+    public EventResource events() {
+        checkAccountApiEnabled();
+        auth.requireOneOf(AccountRoles.MANAGE_ACCOUNT, AccountRoles.VIEW_PROFILE);
+        return new EventResource(session, auth);
+    }
 
     private static void checkAccountApiEnabled() {
         if (!Profile.isFeatureEnabled(Profile.Feature.ACCOUNT_API)) {
